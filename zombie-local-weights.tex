@@ -1,0 +1,396 @@
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{placeins}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Weights with local memory and zombie outbreaks on Z2 and Z3},pdfauthor={Yitzchak Shmalo}}
+\emergencystretch=2em
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ty}{\mathcal{T}}
+
+\title{Weights with local memory and zombie outbreaks on $\Z^2$ and $\Z^3$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the zombie infection model an infected vertex infects each susceptible neighbour at rate $\lambda$ and is removed at rate one per susceptible neighbour. Bethuelsen, Broman and Mod\'ee proved that on $\Z^2$ there is no outbreak when $\lambda<1.25$. We show that there is none when $\lambda\le 5720/4280=1.3364\ldots$, and none on $\Z^3$ when $\lambda\le 5129/4871=1.0529\ldots$. Below these two values the number of transitions has an exponential tail. The proof gives each infected vertex a weight depending on which nearby sites it knows to be occupied. Finding admissible weights is a finite computation, certified in integer arithmetic.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{def:d}Each vertex of $\Z^d$ is susceptible, infected or removed. An edge joining an infected vertex $x$ to a susceptible vertex $y$ is \emph{active}. Every active edge $(x,y)$ infects $y$ at rate $\lambda>0$ and removes $x$ at rate one. Removed vertices stay removed. \phantomsection\label{def:Delta}The initial infected set $\Delta\subset\Z^d$ is finite and nonempty, and all other vertices are susceptible. This is the zombie infection model, introduced in the physics literature \cite{ABMS} and studied rigorously by Bethuelsen, Broman and Mod\'ee \cite{BBM}. An \emph{outbreak} is the event that infinitely many vertices are ever infected. Put
+\begin{equation}\label{eq:p}
+p=\frac{\lambda}{1+\lambda},
+\end{equation}
+\phantomsection\label{def:N}and let $N$ be the total number of transitions.
+
+There is no outbreak when $\lambda\le1$ on any connected graph of bounded degree \cite[Theorem 2.6]{BBM}. \phantomsection\label{def:Zd}On $\Z^2$ there is none when $\lambda<1.25$ \cite[Theorem 2.10]{BBM}, by a comparison with site percolation that uses the lower bound $0.556$ for the critical probability from \cite{BE}, and there is an outbreak with positive probability when $\lambda>6.92$ (the same theorem). Simulations put the transition near $\lambda=2.28$ \cite{ABMS,BBM}. A recent preprint \cite{Xu}, which has not been refereed, states that the critical probability for site percolation on $\Z^2$ exceeds $0.592234$; if so, the same comparison excludes outbreaks on $\Z^2$ up to a rate near $1.45$, above the planar value obtained here. On $\Z^3$ the comparison says nothing above $\lambda=1$, since the critical probability for site percolation there is below one half \cite{CR}. On regular trees the threshold is known exactly \cite[Theorem 2.9]{BBM}, and for $\lambda>1$ there is an outbreak with positive probability on $\Z^d$ when $d$ is large \cite[Theorem 2.11]{BBM}.
+
+We prove the following.
+
+\begin{theorem}\label{thm:main}
+Let $d\in\{2,3\}$, let $\lambda_2=5720/4280$ and $\lambda_3=5129/4871$, and let $\Delta\subset\Z^d$ be finite.
+\begin{itemize}
+\item[\textup{(a)}] \phantomsection\label{def:lambdad}If $\lambda\le\lambda_d$, then $N<\infty$ almost surely. In particular there is no outbreak.
+\item[\textup{(b)}] If $\lambda<\lambda_d$, then \phantomsection\label{def:Cc}there are constants $C\ge1$ and $c>0$, depending only on $d$ and $\lambda$, such that $\Pb(N\ge n)\le C^{|\Delta|}e^{-cn}$ for all $n\ge0$.
+\end{itemize}
+\end{theorem}
+
+In words, at these rates the infection stops after finitely many steps, and below them a long run is exponentially unlikely. The number of vertices ever infected is at most $|\Delta|+N$, so (b) bounds its tail too. Question 7 of \cite{BBM} asks for a single critical rate on $\Z^2$ with exponential decay below it; part (b) gives the decay for all $\lambda<\lambda_2$, but not a critical rate. The outbreak probability is not known to be monotone in $\lambda$ \cite{BBM}, and no monotonicity is used here. Figure \ref{fig:line} shows the rates on $\Z^2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.3cm]
+\draw[->] (0,0)--(11,0) node[right] {$\lambda$};
+\foreach \v/\l in {0.6/1,2.6/1.25,4.0/1.336,5.6/1.45,7.6/2.28,9.8/6.92} \draw (\v,0.12)--(\v,-0.12) node[below] {\small\l};
+\draw[line width=3pt] (0,0)--(2.6,0);
+\draw[line width=3pt,gray!60] (2.6,0)--(4.0,0);
+\draw[line width=3pt] (9.8,0)--(10.7,0);
+\node[above] at (1.4,0.12) {\small no outbreak \cite{BBM}};
+\node[above] at (3.5,0.55) {\small Theorem \ref{thm:main}};
+\draw[->] (3.4,0.58)--(3.3,0.1);
+\node[above] at (5.6,0.12) {\small if \cite{Xu} holds};
+\node[above] at (7.6,0.12) {\small simulated};
+\node[above] at (10.2,0.12) {\small outbreak \cite{BBM}};
+\end{tikzpicture}
+\caption{Infection rates on $\Z^2$, not to scale.}\label{fig:line}
+\end{figure}
+
+A first bound needs no weights. An infected vertex infects a further neighbour with probability $p$ each time one of its active edges fires, until it is removed. \phantomsection\label{def:G}It therefore infects at most $\min(G,2d-1)$ vertices, or $\min(G,2d)$ if it belongs to $\Delta$, where $\Pb(G\ge k)=p^k$ and these variables are independent over vertices. So the genealogies lie inside Galton--Watson trees, and there is no outbreak when $\lambda(1-p^{2d-1})\le1$; a coupling of this type, with one geometric variable per vertex, is used in \cite{BBM}. At $\lambda=1$ the left side equals $1-2^{-(2d-1)}<1$. \phantomsection\label{def:eps}Hence for every $d$ there is $\varepsilon_d>0$ with no outbreak on $\Z^d$ for $\lambda<1+\varepsilon_d$, which answers Question 6 of \cite{BBM}. In dimensions two and three the tree bound gives about $1.19$ and $1.035$; the weights of this paper are what carry it further.
+
+The method is a Lyapunov function for a nonlinear branching problem. A vertex records some of the sites that the infection has occupied near it, and passes the record to the vertices it infects. When the record contains only the ancestors of a vertex, this is the device of the finite-memory walks used to bound the connective constant from above \cite{FS,PT}. Recording also the other occupied neighbours seen along the way raises the largest certified rate on $\Z^2$ from $1.299$ to $1.336$, see Figure \ref{fig:rates}. The idea is that a vertex infected in a crowded region has few susceptible neighbours left, and so cannot infect many vertices. The record says how crowded the region is, and the weight of a vertex bounds what it can still contribute, its descendants included. The notation is listed in a table at the end.
+
+\section{Records and weights}\label{sec:weights}
+
+\phantomsection\label{def:record}Fix integers $m\ge1$ and $r\ge1$. A \emph{record} is a finite set of pairs $(v,a)$ with $v\in\Z^d$, $0<|v|_1\le r$ and $a\in\{1,\ldots,m\}$, in which no $v$ occurs twice. Every vertex $x$ that is ever infected receives a record at the moment of its infection. A pair $(v,a)$ in it means that the site $x+v$ was seen to be occupied, $a$ generations ago. A vertex of $\Delta$ receives the empty record.
+
+\phantomsection\label{def:xy}Suppose that $x$, carrying the record $R$, infects $y$, \phantomsection\label{def:Sf}and let $S$ be the set of susceptible neighbours of $x$ just before this happens, written as a set of unit vectors, so that $y=x+f$ with $f\in S$. \phantomsection\label{def:sigma}The record $\sigma_{S,f}(R)$ of $y$ is obtained by listing, relative to $y$,
+\begin{itemize}
+\item \phantomsection\label{def:e}the site $x$ and every site $x+e$ with $e\notin S$ a unit vector, each with age $1$;
+\item every site $x+v$ with $(v,a)\in R$ and $a<m$, with age $a+1$;
+\end{itemize}
+If a site is listed twice, the smaller age is kept. Sites at distance more than $r$ from $y$ in the $\ell^1$ norm are dropped. Figure \ref{fig:type} shows an example.
+
+\begin{lemma}\label{lem:occ}
+Every site in the record of $x$ was infected or removed when $x$ was infected.
+\end{lemma}
+
+\begin{proof}
+The claim is clear for $\Delta$. Suppose it holds for $x$ and that $x$ infects $y$. The sites $x$ and $x+e$ with $e\notin S$ were not susceptible at that moment, and the sites in the record of $x$ were not susceptible when $x$ was infected. A site that is not susceptible never becomes susceptible again.
+\end{proof}
+
+The \emph{type} $t(x)$\phantomsection\label{def:type} of $x$ is its record considered up to permutations of the coordinates and changes of sign. For a type $t$, represented by a record $R$, \phantomsection\label{def:A}let $A(t)$ be the set of unit vectors $e$ such that $R$ lists no site $e$. By Lemma \ref{lem:occ} \phantomsection\label{def:S}the set $S(x)$ of susceptible neighbours of $x$, written as unit vectors, is contained in $A(t(x))$ at all times, up to the symmetry identifying the two. \phantomsection\label{def:Ty}Let $\Ty$ be the set of types obtained from the empty one by repeatedly passing from $t$ to $\sigma_{B,f}(t)$ with $f\in B\subset A(t)$. It is finite, and $t(x)\in\Ty$ for every $x$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\foreach \i in {-1,...,4} \foreach \j in {-1,...,3} \fill[gray!45] (\i,\j) circle (1.3pt);
+\draw[thick] (0,0)--(1,0)--(1,1)--(2,1)--(2,2);
+\foreach \q in {(0,0),(1,0),(1,1),(2,1)} \fill \q circle (2.6pt);
+\fill (2,2) circle (3.8pt);
+\foreach \q in {(3,1),(0,1),(1,2)} \draw[thick] \q ++(-2.6pt,-2.6pt) rectangle ++(5.2pt,5.2pt);
+\foreach \q in {(2,3),(3,2)} \draw[thick] \q circle (3.2pt);
+\node[above left] at (2,2) {$x$};
+\end{tikzpicture}
+\caption{The record of $x$ on $\Z^2$. Discs on the path are its ancestors, squares are other sites that some ancestor saw occupied, and the open circles are the neighbours of $x$ in the directions of $A(t(x))$, here two of four.}\label{fig:type}
+\end{figure}
+
+Let $q\in(0,1)$ and let $h\colon\Ty\to(0,\infty)$. Define numbers $V_t(B)$, for $B\subset A(t)$, by $V_t(\emptyset)=0$ and, for $B\ne\emptyset$,
+\begin{equation}\label{eq:V}
+V_t(B)=\max\Bigl\{\max_{f\in B}V_t(B\setminus\{f\}),\ \frac{q}{|B|}\sum_{f\in B}\bigl(h(\sigma_{B,f}(t))+V_t(B\setminus\{f\})\bigr)\Bigr\}.
+\end{equation}
+We call $h$ \emph{admissible at $q$} if
+\begin{equation}\label{eq:adm}
+V_t(A(t))\le h(t)\qquad\text{for every }t\in\Ty.
+\end{equation}
+The rules above commute with the lattice symmetries, so $V_t(B)$ is unchanged when the representing record and $B$ are transformed together. By construction $V_t(B)$ is nondecreasing in $B$.
+
+\begin{proposition}\label{prop:crit}
+Suppose that on $\Z^d$ there is a function $h$ admissible at $q$ for some $m$ and $r$. Then the conclusions of Theorem \ref{thm:main} hold with $\lambda_d$ replaced by $q/(1-q)$.
+\end{proposition}
+
+\section{Proof}\label{sec:proof}
+
+The idea is that the total weight of the infected vertices decreases on average at every transition when $p<q$, while each removal lowers it by a definite amount.
+
+\begin{proof}[Proof of Proposition \ref{prop:crit}]
+It suffices to study the chain of transitions. Among the active edges one is chosen uniformly; it then infects its far end with probability $p$ and removes its source with probability $1-p$, independently of the past. Thus the source $x$ is chosen with probability proportional to $|S(x)|$, and given $x$ the target is uniform in $x+S(x)$. \phantomsection\label{def:W}Let $W$ be the sum of $V_{t(x)}(S(x))$ over the infected vertices $x$, \phantomsection\label{def:delta}and let $\delta$ be its change at one transition.
+
+Figure \ref{fig:step} shows the terms that change at an infection. Condition on the past and on the source $x$, and write $t=t(x)$, $S=S(x)$. If $x$ is removed, then $\delta=-V_t(S)$. If $x$ infects $y=x+f$, then the set of susceptible neighbours of $x$ becomes $S\setminus\{f\}$; every other infected vertex can only lose susceptible neighbours, so its term does not increase; and the new vertex has type $\sigma_{S,f}(t)$, so by monotonicity, Lemma \ref{lem:occ} and \eqref{eq:adm} it adds a term at most $h(\sigma_{S,f}(t))$. Hence
+\begin{equation}\label{eq:drift}
+\E[\delta\mid x]\le -V_t(S)+\frac{p}{|S|}\sum_{f\in S}\bigl(V_t(S\setminus\{f\})+h(\sigma_{S,f}(t))\bigr)\le-\Bigl(1-\frac pq\Bigr)V_t(S),
+\end{equation}
+the last step by \eqref{eq:V}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\begin{scope}
+\draw[thick] (-1,0)--(0,0);
+\fill (-1,0) circle (2.4pt); \fill (0,0) circle (3.4pt);
+\foreach \q in {(1,0),(0,1),(0,-1)} \draw[thick] \q circle (3.2pt);
+\node[above left] at (0,0) {$x$}; \node[above right] at (1,0) {$y$};
+\node at (-0.2,-1.7) {$x$ carries $V_t(S)$};
+\end{scope}
+\draw[->,thick] (2.3,0)--(3.6,0);
+\begin{scope}[shift={(6.3,0)}]
+\draw[thick] (-1,0)--(1,0);
+\fill (-1,0) circle (2.4pt); \fill (0,0) circle (3.4pt); \fill (1,0) circle (3.4pt);
+\foreach \q in {(0,1),(0,-1),(2,0),(1,1),(1,-1)} \draw[thick] \q circle (3.2pt);
+\node[above left] at (0,0) {$x$}; \node[above right] at (1,0) {$y$};
+\node[align=center] at (0.5,-1.95) {$x$ carries $V_t(S\setminus\{f\})$\\ $y$ carries at most $h(\sigma_{S,f}(t))$};
+\end{scope}
+\end{tikzpicture}
+\caption{An infection step. Filled circles are infected or removed, open circles susceptible.}\label{fig:step}
+\end{figure}
+
+\phantomsection\label{def:hpm}Let $h_-=\min h$ and $h_+=\max h$. Since $S$ is not empty when $x$ is a source, \eqref{eq:V} gives $V_t(S)\ge qh_-$. Suppose first that $p\le q$. Then $W$ is a nonnegative supermartingale, so it converges. A removal lowers $W$ by $V_t(S)\ge qh_-$, so there are only finitely many removals. Each transition is a removal with probability $1-p$ independently of the past, so on the event of infinitely many transitions there are almost surely infinitely many removals. Therefore $N<\infty$ almost surely. This is (a).
+
+Let now $p<q$. By \eqref{eq:drift}, before the chain stops,
+\begin{equation}\label{eq:kappa}
+\E[\delta\mid\text{past}]\le-\kappa,\qquad\kappa=(q-p)h_-.
+\end{equation}
+\phantomsection\label{def:Ktheta}At most $2d$ infected vertices are adjacent to the target, the source included, and each term of $W$ lies in $[0,h_+]$, so $|\delta|\le K=2dh_+$. Put $\theta=\kappa/(eK^2)$. Since $\kappa\le K$ we have $\theta K\le1$, and
+\[
+\E\bigl[e^{\theta\delta}\mid\text{past}\bigr]\le 1+\theta\,\E[\delta\mid\text{past}]+\frac{e}{2}\theta^2K^2\le 1-\frac{\theta\kappa}{2}\le e^{-\theta\kappa/2}.
+\]
+\phantomsection\label{def:Wk}Write $W_k$ for the value of $W$ after $k$ transitions. \phantomsection\label{def:Mk}It follows that $M_k=\exp\bigl(\theta W_{\min(k,N)}+\theta\kappa\min(k,N)/2\bigr)$ is a supermartingale. \phantomsection\label{def:nn}On $\{N\ge n\}$ we have $M_n\ge e^{\theta\kappa n/2}$, and \phantomsection\label{def:Wz}the initial weight $W_0$ is at most $h(\emptyset)|\Delta|$, so that $M_0=e^{\theta W_0}\le e^{\theta h(\emptyset)|\Delta|}$. Here \phantomsection\label{def:o}$h(\emptyset)$ is the weight of the empty record. This gives (b) with $C=e^{\theta h(\emptyset)}$ and $c=\theta\kappa/2$.
+\end{proof}
+
+\begin{remark}
+The maximum over $f$ in \eqref{eq:V} is what makes the term of an infected vertex nonincreasing when a neighbour is infected from elsewhere.
+\end{remark}
+
+\section{Certificates}\label{sec:cert}
+
+Theorem \ref{thm:main} follows from Proposition \ref{prop:crit} and the existence of admissible weights at $q=0.5720$ for $d=2$ with $m=14$, $r=5$, and at $q=0.5129$ for $d=3$ with $m=15$, $r=3$. They are found in floating point. Damped iteration of $h\mapsto\bigl(V_t(A(t))\bigr)_t$ gives an approximate eigenvector with factor below one. It is close to zero at types from which the infection is soon trapped, so one takes a large multiple of it plus one and applies $h(t)\leftarrow V_t(A(t))+1$ until $V_t(A(t))+1/2\le h(t)$ for all $t$. Finally $h$ is multiplied by $10^4$ and rounded up to integers, and \eqref{eq:adm} is checked for every type in integer arithmetic, with each quotient in \eqref{eq:V} rounded upwards. Rounding upwards can only increase the left side of \eqref{eq:adm}, so a successful check proves the inequality. The program \texttt{check\_occ.cpp}, available at \url{https://github.com/yspennstate/zombie-local-weights}, does all of this; \texttt{check\_occ d m r 10000q} reproduces each row of Table \ref{tab:cert}. A second implementation in Python with exact rational arithmetic, \texttt{check\_occ2.py}, finds the same numbers of types and passes for the rows $(d,m,r)=(2,4,9)$, $(2,8,4)$ and $(3,2,4)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccrcc@{}}
+\toprule
+$d$ & $m$ & $r$ & types & $q$ & $q/(1-q)$\\
+\midrule
+2 & 1 & 9 & 7 & 0.5436 & 1.19106\\
+2 & 4 & 9 & 2\,480 & 0.5664 & 1.30627\\
+2 & 8 & 4 & 13\,634 & 0.5698 & 1.32450\\
+2 & 14 & 4 & 66\,134 & 0.5704 & 1.32775\\
+2 & 10 & 5 & 692\,062 & 0.5713 & 1.33263\\
+2 & 12 & 5 & 1\,883\,566 & 0.5718 & 1.33536\\
+2 & 14 & 5 & 4\,292\,048 & 0.5720 & 1.33645\\
+\midrule
+3 & 1 & 3 & 13 & 0.5086 & 1.03500\\
+3 & 2 & 4 & 417 & 0.5113 & 1.04625\\
+3 & 4 & 4 & 228\,034 & 0.5126 & 1.05170\\
+3 & 9 & 3 & 97\,039 & 0.5128 & 1.05255\\
+3 & 15 & 3 & 291\,511 & 0.5129 & 1.05297\\
+\bottomrule
+\end{tabular}
+\caption{Values of $q$ with an admissible weight, with $q/(1-q)$ rounded. They are not claimed to be the largest for the given $m$ and $r$.}\label{tab:cert}
+\end{table}
+
+For comparison, the same proof applies when a record contains only the ancestors of a vertex, so that the types are the self-avoiding walks of length at most $m$. The program \texttt{check\_d.cpp} treats that case. On $\Z^2$ it gives $1.25887$ for $m=5$ with $58$ types, $1.29200$ for $m=13$ with $174\,557$ types and $1.29885$ for $m=17$ with $9\,237\,440$ types. Figure \ref{fig:rates} compares the two.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.55cm,y=40cm]
+\draw[->] (0,1.17)--(18.5,1.17) node[right] {$m$};
+\draw[->] (0,1.17)--(0,1.355) node[above] {$q/(1-q)$};
+\foreach \m in {1,4,8,10,12,14,17} \draw (\m,1.17)--(\m,1.168) node[below] {\small\m};
+\foreach \v in {1.20,1.25,1.30,1.35} \draw (0,\v)--(-0.15,\v) node[left] {\small\v};
+\draw[dashed] (0,1.25)--(18,1.25); \node[below] at (15,1.25) {\small Theorem 2.10 of \cite{BBM}};
+\draw[dotted,thick] (0,1.19149)--(18,1.19149); \node[below] at (15,1.19149) {\small tree comparison};
+\draw[very thick] (1,1.19106)--(4,1.30627)--(8,1.32450)--(10,1.33263)--(12,1.33536)--(14,1.33645);
+\foreach \q in {(1,1.19106),(4,1.30627),(8,1.32450),(10,1.33263),(12,1.33536),(14,1.33645)} \fill \q circle (2pt);
+\node[above] at (11,1.337) {\small records with neighbours};
+\draw[thin] (1,1.19106)--(5,1.25887)--(9,1.28102)--(13,1.29200)--(15,1.29568)--(17,1.29885);
+\foreach \q in {(5,1.25887),(9,1.28102),(13,1.29200),(15,1.29568),(17,1.29885)} \draw[fill=white] \q circle (2pt);
+\node[below] at (12,1.287) {\small ancestors only};
+\end{tikzpicture}
+\caption{Certified rates on $\Z^2$ against the memory length $m$. The radius $r$ is that of Table \ref{tab:cert}.}\label{fig:rates}
+\end{figure}
+
+Figure \ref{fig:sim} shows simulations of the chain of transitions on $\Z^2$, where $Z$\phantomsection\label{def:Z} is the number of vertices ever infected, produced by the program \texttt{sim\_z2.cpp} of the same source. They are not used in any proof. At $\lambda=\lambda_2$ no run out of $200\,000$ reached $Z=1000$, while at $\lambda=2$, below the simulated transition, about one run in 20 reached $Z=2000$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3cm,y=1.1cm]
+\draw[->] (0,-6)--(3.6,-6) node[right] {$n$};
+\draw[->] (0,-6)--(0,0.3) node[above] {$\Pb(Z\ge n)$};
+\draw (0.301,-6)--(0.301,-6.07) node[below] {\small 2};\draw (1.000,-6)--(1.000,-6.07) node[below] {\small 10};\draw (2.000,-6)--(2.000,-6.07) node[below] {\small 100};\draw (3.000,-6)--(3.000,-6.07) node[below] {\small 1000};
+\draw (0,-6)--(-0.05,-6) node[left] {\small $10^{-6}$};\draw (0,-5)--(-0.05,-5) node[left] {\small $10^{-5}$};\draw (0,-4)--(-0.05,-4) node[left] {\small $10^{-4}$};\draw (0,-3)--(-0.05,-3) node[left] {\small $10^{-3}$};\draw (0,-2)--(-0.05,-2) node[left] {\small $10^{-2}$};\draw (0,-1)--(-0.05,-1) node[left] {\small $10^{-1}$};\draw (0,0)--(-0.05,0) node[left] {\small $10^{0}$};
+\draw[dotted,thick] (0.301,-0.301)--(0.699,-0.563)--(1.000,-0.788)--(1.301,-1.144)--(1.699,-2.089)--(2.000,-3.629);
+\fill (0.301,-0.301) circle (1.1pt);
+\fill (0.699,-0.563) circle (1.1pt);
+\fill (1.000,-0.788) circle (1.1pt);
+\fill (1.301,-1.144) circle (1.1pt);
+\fill (1.699,-2.089) circle (1.1pt);
+\fill (2.000,-3.629) circle (1.1pt);
+\node[right] at (2.000,-3.629) {\small $\lambda=1$};
+\draw[very thick] (0.301,-0.241)--(0.699,-0.413)--(1.000,-0.534)--(1.301,-0.695)--(1.699,-1.076)--(2.000,-1.629)--(2.301,-2.679)--(2.699,-5.301);
+\fill (0.301,-0.241) circle (1.1pt);
+\fill (0.699,-0.413) circle (1.1pt);
+\fill (1.000,-0.534) circle (1.1pt);
+\fill (1.301,-0.695) circle (1.1pt);
+\fill (1.699,-1.076) circle (1.1pt);
+\fill (2.000,-1.629) circle (1.1pt);
+\fill (2.301,-2.679) circle (1.1pt);
+\fill (2.699,-5.301) circle (1.1pt);
+\node[right] at (2.699,-5.301) {\small $\lambda=\lambda_2$};
+\draw[dashed] (0.301,-0.192)--(0.699,-0.300)--(1.000,-0.355)--(1.301,-0.415)--(1.699,-0.520)--(2.000,-0.641)--(2.301,-0.833)--(2.699,-1.316)--(3.000,-2.047)--(3.301,-3.523);
+\fill (0.301,-0.192) circle (1.1pt);
+\fill (0.699,-0.300) circle (1.1pt);
+\fill (1.000,-0.355) circle (1.1pt);
+\fill (1.301,-0.415) circle (1.1pt);
+\fill (1.699,-0.520) circle (1.1pt);
+\fill (2.000,-0.641) circle (1.1pt);
+\fill (2.301,-0.833) circle (1.1pt);
+\fill (2.699,-1.316) circle (1.1pt);
+\fill (3.000,-2.047) circle (1.1pt);
+\fill (3.301,-3.523) circle (1.1pt);
+\node[right] at (3.301,-3.523) {\small $\lambda=1.8$};
+\draw[thin] (0.301,-0.176)--(0.699,-0.266)--(1.000,-0.307)--(1.301,-0.347)--(1.699,-0.407)--(2.000,-0.465)--(2.301,-0.542)--(2.699,-0.705)--(3.000,-0.918)--(3.301,-1.294);
+\fill (0.301,-0.176) circle (1.1pt);
+\fill (0.699,-0.266) circle (1.1pt);
+\fill (1.000,-0.307) circle (1.1pt);
+\fill (1.301,-0.347) circle (1.1pt);
+\fill (1.699,-0.407) circle (1.1pt);
+\fill (2.000,-0.465) circle (1.1pt);
+\fill (2.301,-0.542) circle (1.1pt);
+\fill (2.699,-0.705) circle (1.1pt);
+\fill (3.000,-0.918) circle (1.1pt);
+\fill (3.301,-1.294) circle (1.1pt);
+\node[right] at (3.301,-1.294) {\small $\lambda=2$};
+\end{tikzpicture}
+\caption{Estimates of $\Pb(Z\ge n)$ on $\Z^2$ from one initial vertex, $200\,000$ runs for each rate, on logarithmic scales.}\label{fig:sim}
+\end{figure}
+
+\FloatBarrier
+\section{Open problems}\label{sec:open}
+
+\phantomsection\label{def:qm}Let $q(m,r)$ be the supremum of the $q$ for which there is an admissible weight on $\Z^d$.
+\begin{itemize}
+\item[1.] Find the limit of $q(m,r)$ on $\Z^2$ as $m,r\to\infty$. At $m=14$, raising $r$ from $4$ to $5$ raises the certified $q$ from $0.5704$ to $0.5720$; at $r=5$ the bisection in \texttt{check\_occ.cpp}, whose grid has spacing about $4\times10^{-5}$, stops at the same point $0.57205$ for $m=14$ and for $m=15$. The computation stops there because it visits every type, and the number of types grows quickly with both parameters; an argument for the limit would have to replace the enumeration.
+\item[2.] A record contains only sites seen along the genealogy. A vertex may therefore be allowed to infect a site already taken by another branch, which the true process cannot do, and no increase of $m$ or $r$ removes all such visits. Is there a weight that uses information from other branches?
+\item[3.] On $\Z^2$ there is no outbreak up to $\lambda_2$ and there is one with positive probability above $6.92$ \cite[Theorem 2.10]{BBM}. Is there a single critical rate, with exponential decay below it (Questions 3 and 7 of \cite{BBM})? The present proof stops at the existence of admissible weights, which only bounds the total weight from above and so cannot produce an outbreak.
+\item[4.] For which $\lambda>\lambda_3$ is there an outbreak on $\Z^3$? The comparison with site percolation gives one for all large $\lambda$ \cite[Theorem 2.7]{BBM}. The weights give no information here, since every step of the proof is an upper bound.
+\item[5.] \phantomsection\label{def:littleo}As $d\to\infty$ the comparison with Galton--Watson trees excludes outbreaks up to a rate $1+2^{1-2d}(1+o(1))$, while for each $\lambda>1$ there is an outbreak once $d$ is large \cite[Theorem 2.11]{BBM}. At what speed does the infimum of the rates with an outbreak tend to one? The certificates of Section \ref{sec:cert} are finite computations for one dimension at a time, and the tree comparison ignores all loops.
+\end{itemize}
+
+\section*{Acknowledgments}
+Multiple AI agents, Claude and Codex among them, worked on this research within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}.
+
+\section*{Code and data availability}
+The programs that find and check the weights, the simulation program and the data behind the figures are at \url{https://github.com/yspennstate/zombie-local-weights}. The research record of the project is kept in Math Brain~\cite{MathBrainRepo}, described at \url{https://github.com/yspennstate/math-brain-public} and in its archived paper at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}; the research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+The model comes from \cite{ABMS}, and the earlier bounds are due to Bethuelsen, Broman and Mod\'ee \cite{BBM}. Codex agents (OpenAI, December 2026) found a construction of a weight that depends only on the number of susceptible neighbours. A Claude agent (Anthropic, \texttt{claude-sonnet-5-6}, high reasoning effort, December 2026) introduced the records, proved Theorem \ref{thm:main}, wrote the programs, ran them on a remote computer, searched for earlier work and wrote the manuscript. Other Claude and Codex agents, in separate sessions, checked the argument and computed certificates again; one of them pointed to \cite{Xu}. The figures were drawn in TikZ from the certified values and the simulation output. The search for weights uses floating point and the final check of each certificate uses integers only; the programs and data are in the repository named in Section \ref{sec:cert}. The simulations are illustrations and prove nothing. No formal proof verification was used. The author takes responsibility for the content of the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{ABMS}
+A.~A.~Alemi, M.~Bierbaum, C.~R.~Myers, and J.~P.~Sethna,
+\emph{You can run, you can hide: the epidemiology and statistical mechanics of zombies},
+Phys. Rev. E \textbf{92} (2015), 052801. \url{https://doi.org/10.1103/PhysRevE.92.052801}.
+
+\bibitem{BE} J. van den Berg and A. Ermakov, \emph{A new lower bound for the critical probability of site percolation on the square lattice}, Random Structures Algorithms \textbf{8} (1996), 199--212. \url{https://doi.org/10.1002/(SICI)1098-2418(199605)8:3<199::AID-RSA4>3.0.CO;2-T}.
+
+\bibitem{BBM}
+S.~A.~Bethuelsen, E.~Broman, and S.~Mod\'ee,
+\emph{The zombie infection model}, 2026. \texttt{arXiv:2607.29409v1}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{CR} M. Campanino and L. Russo, \emph{An upper bound on the critical percolation probability for the three-dimensional cubic lattice}, Ann. Probab. \textbf{13} (1985), 478--491. \url{https://doi.org/10.1214/aop/1176993004}.
+
+\bibitem{FS} M. E. Fisher and M. F. Sykes, \emph{Excluded-volume problem and the Ising model of ferromagnetism}, Phys. Rev. \textbf{114} (1959), 45--58. \url{https://doi.org/10.1103/PhysRev.114.45}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{PT} A. P\"onitz and P. Tittmann, \emph{Improved upper bounds for self-avoiding walks in $\Z^d$}, Electron. J. Combin. \textbf{7} (2000), R21. \url{https://doi.org/10.37236/1499}.
+
+\bibitem{Xu} S. Xu, \emph{Two-sided bounds for site percolation on the square lattice}, preprint, Hexagon 2611.01212v4, 2026. \url{https://hexagonmath.org/2611.01212v4}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+{\setlength{\tabcolsep}{8pt}
+\begin{longtable}{@{}p{0.18\linewidth}p{0.45\linewidth}p{0.10\linewidth}p{0.15\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\[5pt]
+\midrule
+\endhead
+$d$, $\Z^d$ & dimension and lattice & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:d]{p.~\pageref*{def:d}}\\[5pt]
+$\Z^2$, $\Z^3$ & square and cubic lattice & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:Zd]{p.~\pageref*{def:Zd}}\\[5pt]
+$\Delta$ & finite initial infected set & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:Delta]{p.~\pageref*{def:Delta}}\\[5pt]
+$\lambda$, $p$ & infection rate per active edge; $p=\lambda/(1+\lambda)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:p]{(\ref*{eq:p})}\\[5pt]
+$N$ & total number of transitions & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:N]{p.~\pageref*{def:N}}\\[5pt]
+$\lambda_2$, $\lambda_3$ & the two rates of the theorem & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:main]{Thm.~\ref*{thm:main}}\\[5pt]
+$\lambda_d$ & the rate of the theorem in dimension $d$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:lambdad]{p.~\pageref*{def:lambdad}}\\[5pt]
+$C$, $c$, $\Pb$ & constants of the tail bound; probability & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:Cc]{p.~\pageref*{def:Cc}}\\[5pt]
+$G$, $k$ & geometric number of infections and its values & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:G]{p.~\pageref*{def:G}}\\[5pt]
+$\varepsilon_d$ & margin above rate one & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:eps]{p.~\pageref*{def:eps}}\\[5pt]
+$m$, $r$, $(v,a)$ & memory length, radius, entry of a record & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:record]{p.~\pageref*{def:record}}\\[5pt]
+$x$, $y$, $R$ & source and target of a transition; record of the source & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:xy]{p.~\pageref*{def:xy}}\\[5pt]
+$S$, $f$ & susceptible neighbours as unit vectors; direction of the infection & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:Sf]{p.~\pageref*{def:Sf}}\\[5pt]
+$e$ & a unit vector & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:e]{p.~\pageref*{def:e}}\\[5pt]
+$\sigma_{S,f}(R)$ & record of the vertex infected in direction $f$ & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:sigma]{p.~\pageref*{def:sigma}}\\[5pt]
+$t(x)$, $t$ & type of a vertex: its record up to symmetry & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:type]{p.~\pageref*{def:type}}\\[5pt]
+$A(t)$ & directions not recorded as occupied & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:A]{p.~\pageref*{def:A}}\\[5pt]
+$S(x)$ & susceptible neighbours of $x$ & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:S]{p.~\pageref*{def:S}}\\[5pt]
+$\Ty$ & finite set of types & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[def:Ty]{p.~\pageref*{def:Ty}}\\[5pt]
+$q$, $h$ & parameter of the certificate; weight on types & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[eq:V]{(\ref*{eq:V})}\\[5pt]
+$V_t(B)$, $B$, $\sigma_{B,f}(t)$ & value of a set $B\subset A(t)$ of directions; type of the child & \hyperref[sec:weights]{\S\ref*{sec:weights}} & \hyperref[eq:V]{(\ref*{eq:V})}\\[5pt]
+$\E$ & expectation & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:drift]{(\ref*{eq:drift})}\\[5pt]
+$W$ & total weight & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:W]{p.~\pageref*{def:W}}\\[5pt]
+$\delta$ & change of $W$ at one transition & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:delta]{p.~\pageref*{def:delta}}\\[5pt]
+$h_-$, $h_+$ & smallest and largest value of $h$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:hpm]{p.~\pageref*{def:hpm}}\\[5pt]
+$\kappa$ & size of the drift & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:kappa]{(\ref*{eq:kappa})}\\[5pt]
+$K$, $K^2$, $\theta$ & bound on the jumps, its square, exponent & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:Ktheta]{p.~\pageref*{def:Ktheta}}\\[5pt]
+$e$ (in $\theta$) & base of the natural logarithm, not a unit vector & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:Ktheta]{p.~\pageref*{def:Ktheta}}\\[5pt]
+$W_k$ & total weight after $k$ transitions & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:Wk]{p.~\pageref*{def:Wk}}\\[5pt]
+$W_0$ & total weight at the start & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:Wz]{p.~\pageref*{def:Wz}}\\[5pt]
+$M_k$ & exponential supermartingale & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:Mk]{p.~\pageref*{def:Mk}}\\[5pt]
+$n$ & size level & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:nn]{p.~\pageref*{def:nn}}\\[5pt]
+$h(\emptyset)$ & weight of the empty record & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:o]{p.~\pageref*{def:o}}\\[5pt]
+$Z$ & number of vertices ever infected (simulations) & \hyperref[sec:cert]{\S\ref*{sec:cert}} & \hyperref[def:Z]{p.~\pageref*{def:Z}}\\[5pt]
+$q(m,r)$ & supremum of admissible $q$ & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[def:qm]{p.~\pageref*{def:qm}}\\[5pt]
+$o(1)$ & a quantity tending to zero & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[def:littleo]{p.~\pageref*{def:littleo}}\\[5pt]
+\bottomrule
+\end{longtable}}
+
+\end{document}

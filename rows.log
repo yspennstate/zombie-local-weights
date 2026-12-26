@@ -1,0 +1,12 @@
+d=2 m=1 types=2 p=5436/10000 lambda=1.19106 iterations=9 violations=0 PASS
+d=2 m=5 types=58 p=5573/10000 lambda=1.25887 iterations=19 violations=0 PASS
+d=2 m=9 types=3202 p=5616/10000 lambda=1.28102 iterations=25 violations=0 PASS
+d=2 m=13 types=174557 p=5637/10000 lambda=1.29200 iterations=37 violations=0 PASS
+d=2 m=14 types=471363 p=5637/10000 lambda=1.29200 iterations=37 violations=0 PASS
+d=2 m=15 types=1273438 p=5644/10000 lambda=1.29568 iterations=46 violations=0 PASS
+d=2 m=17 types=9237440 p=5650/10000 lambda=1.29885 iterations=54 violations=0 PASS
+d=3 m=1 types=2 p=5086/10000 lambda=1.03500 iterations=7 violations=0 PASS
+d=3 m=9 types=50451 p=5113/10000 lambda=1.04625 iterations=21 violations=0 PASS
+d=3 m=10 types=236747 p=5113/10000 lambda=1.04625 iterations=21 violations=0 PASS
+d=3 m=11 types=1117894 p=5115/10000 lambda=1.04708 iterations=24 violations=0 PASS
+DONE

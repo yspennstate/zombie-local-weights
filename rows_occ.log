@@ -1,0 +1,12 @@
+d=2 m=4 r=9 types=2480 q=5664/10000 lambda=1.30627 contraction=0.9997362 violations=0 PASS
+d=2 m=8 r=4 types=13634 q=5698/10000 lambda=1.32450 contraction=0.9996947 violations=0 PASS
+d=2 m=14 r=4 types=66134 q=5704/10000 lambda=1.32775 contraction=0.9998934 violations=0 PASS
+d=2 m=14 r=5 types=4292048 q=5720/10000 lambda=1.33645 contraction=0.9998445 violations=0 PASS
+d=3 m=9 r=3 types=97039 q=5128/10000 lambda=1.05255 contraction=0.9995992 violations=0 PASS
+d=3 m=15 r=3 types=291511 q=5129/10000 lambda=1.05297 contraction=0.9999220 violations=0 PASS
+d=2 m=1 r=9 types=7 q=5436/10000 lambda=1.19106 contraction=0.9997353 violations=0 PASS
+d=2 m=10 r=5 types=692062 q=5713/10000 lambda=1.33263 contraction=0.9996944 violations=0 PASS
+d=2 m=12 r=5 types=1883566 q=5718/10000 lambda=1.33536 contraction=0.9998484 violations=0 PASS
+d=3 m=1 r=3 types=13 q=5086/10000 lambda=1.03500 contraction=0.9997793 violations=0 PASS
+d=3 m=2 r=4 types=417 q=5113/10000 lambda=1.04625 contraction=0.9996029 violations=0 PASS
+d=3 m=4 r=4 types=228034 q=5126/10000 lambda=1.05170 contraction=0.9998838 violations=0 PASS
